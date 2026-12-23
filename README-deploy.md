@@ -3,7 +3,7 @@
 ## 1. 確認名字（已設定好）
 目前寄件人是 **AA**、收件人是 **BB**。要改的話：
 - `app.js` 最上面的 `CONFIG`：`sender`（你）、`recipient`（朋友）
-- `index.html` 的 `og:title`：LINE 預覽卡標題（現在是「🎁你收到了一份來自  的禮物」）
+- `index.html` 的 `og:title`：LINE 預覽卡標題（現在是「🎁你收到了一份來自AA的禮物」）
 
 
 ## 2. 放上 GitHub Pages
