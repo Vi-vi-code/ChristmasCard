@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一封聖誕信</title>
+
+<!-- LINE / 社群預覽卡：部署後把 og:url 與 og:image 換成完整網址（見 README-deploy.md） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎁你收到了一份來自VV的禮物">
+<meta property="og:description" content="附信一封，請親啟 ✉">
+<meta property="og:image" content="https://YOUR-NAME.github.io/christmas/assets/og-image.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1310">
+<meta property="og:url" content="https://YOUR-NAME.github.io/christmas/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f3128">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 第 1 頁：信封 ============ -->
+<section class="page page-envelope is-active" id="p1">
+  <div class="envelope-stage">
+    <div class="letter-peek" aria-hidden="true"></div>
+    <button class="envelope" id="envelope">
+      <div class="tear-strip" aria-hidden="true"></div>
+      <div class="env-frame">
+        <!-- 左上：郵票 -->
+        <div class="stamp">
+          <div class="stamp-inner">
+            <img src="assets/stamp.jpg" alt="" onerror="this.remove()">
+          </div>
+        </div>
+        <div class="postmark" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="40"/>
+            <path id="pm-arc" d="M 20 60 A 40 40 0 0 1 100 60" fill="none" stroke="none"/>
+            <text class="pm-top"><textPath href="#pm-arc" startOffset="50%" text-anchor="middle">NORTH POLE</textPath></text>
+            <text x="60" y="64" text-anchor="middle" class="pm-date">2026.12.24</text>
+            <text x="60" y="82" text-anchor="middle" class="pm-small">Silent Night</text>
+          </svg>
+          <div class="pm-waves"></div>
+        </div>
+
+        <!-- 右上：收件人郵遞區號 -->
+        <div class="zip zip-to" aria-label="郵遞區號">
+          <span>1</span><span>2</span><span>2</span><span>5</span><span>0</span>
+        </div>
+
+        <!-- 右側：收件人地址（直排） -->
+        <div class="addr-to vertical">台北市　某棟屋子裡</div>
+
+        <!-- 中央紅框：收件人 -->
+        <div class="name-box">
+          <div class="vertical name-text">給　<span data-name="recipient"></span></div> 
+        </div>
+
+        <!-- 左下：寄件人 -->
+        <div class="from">
+          <div class="vertical from-addr">新北市　不明路　不知道幾號</div>
+          <div class="vertical from-name"><span data-name="sender">⏤寄件人</span>　緘</div>
+          <div class="zip zip-from"><span>1</span><span>2</span><span>2</span></div>
+        </div>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- ============ 第 2 頁：致歉信＋回條 ============ -->
+<section class="page page-letter" id="p2" aria-hidden="true">
+  <article class="paper">
+    <figure class="letter-art">
+      <img src="assets/workshop.jpg" alt="老鼠們在縫聖誕帽，其中一隻抱著毛線球睡著了" onerror="this.parentNode.remove()">
+    </figure>
+
+    <p class="salute">Dear <span>Angela, </span></p>
+    <div class="letter-body">
+      <p>敬祝聖誕佳節愉快</p>
+      <p>在此代表聖誕帽工廠致上最深切的抱歉，由於不可抗力之因素，生產線有所延誤。</p>
+      <p>請在此留下領取方式，禮物將擇日送出！</p>
+      <p class="en">Thanks for the understanding.<br>We wish you a merry Christmas.</p>
+    </div>
+
+    <div class="signoff">
+      <div class="signoff-text">
+        <span class="signoff-date">24.12.2026</span>
+      </div>
+      <svg class="paw" viewBox="0 0 100 100" aria-label="老鼠爪印">
+        <ellipse cx="50" cy="64" rx="19" ry="17"/>
+        <ellipse cx="25" cy="40" rx="7.5" ry="10" transform="rotate(-25 25 40)"/>
+        <ellipse cx="40" cy="27" rx="7" ry="10" transform="rotate(-8 40 27)"/>
+        <ellipse cx="60" cy="27" rx="7" ry="10" transform="rotate(8 60 27)"/>
+        <ellipse cx="75" cy="40" rx="7.5" ry="10" transform="rotate(25 75 40)"/>
+      </svg>
+    </div>
+
+    <!-- 回條 -->
+    <div class="cutline" aria-hidden="true"><span>✂</span></div>
+    <form class="reply" id="reply" autocomplete="off">
+      <h2>Reply Form</h2>
+      <p class="reply-sub">請填妥後寄回，本廠應該會儘速出貨</p>
+
+      <fieldset class="field">
+        <legend>* 領取方式</legend>
+        <div class="choices">
+          <label><input type="radio" name="method" value="面交" checked><span>面交</span></label>
+          <label><input type="radio" name="method" value="寄"><span>寄送(交貨便??)</span></label>
+          <label><input type="radio" name="method" value="放門口就好"><span>放門口就好</span></label>
+        </div>
+        <input type="text" id="where" maxlength="40" class="line-input" placeholder="面交時間／地點">
+      </fieldset>
+
+      <div class="field">
+        <label class="legend" for="wait">* 可接受的等待期限</label>
+        <input type="range" id="wait" min="0" max="3" step="1" value="1">
+        <div class="ticks"><span>TMR</span><span>a week</span><span>a month</span><span>nxt year</span></div>
+        <p class="remark" id="wait-remark"></p>
+      </div>
+
+      <div class="field">
+        <label class="legend" for="forgive">* 對小天使VV的原諒程度 <b id="forgive-val">100%</b></label>
+        <input type="range" id="forgive" class="forgive" min="0" max="100" step="1" value="100">
+        <p class="remark" id="forgive-remark">:)</p>
+      </div>
+
+      <div class="field">
+        <label class="legend" for="note">* 想留言嗎 <small>（選填）</small></label>
+        <textarea id="note" rows="3" maxlength="60" class="line-input"></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary">寄出</button>
+    </form>
+  </article>
+</section>
+
+<!-- ============ 第 3 頁：追蹤＋祝福 ============ -->
+<section class="page page-end" id="p3" aria-hidden="true">
+  <article class="paper">
+    <h2 class="sec-title">包裹追蹤</h2>
+    <p class="tracking-no">追蹤編號　XMAS-2026-1225-<span id="trk">0001</span></p>
+    <figure class="art-small"><img src="assets/postman.jpg" alt="老鼠郵差扛著空空的包裹" onerror="this.parentNode.remove()"></figure>
+
+    <ol class="track">
+      <li class="done"><i></i><div><b>回條已收到</b><small id="trk-time">剛剛</small></div></li>
+      <li class="done"><i></i><div><b>老鼠正在找毛線</b><small>倉庫翻箱倒櫃中…</small></div></li>
+      <li class="now"><i></i><div><b>生產中</b>
+        <div class="bar"><span id="bar"></span></div><small><span id="pct">0</span>%　預計完成：某天</small></div></li>
+      <li><i></i><div><b>出貨</b><small>敬請期待</small></div></li>
+    </ol>
+
+    <div class="receipt-box">
+      <h3>回條確認單</h3>
+      <img id="receipt-img" alt="回條確認單">
+      <button class="btn-primary" id="save">儲存/分享圖片</button>
+    </div>
+
+    <div class="greeting">
+      <figure class="art-wide"><img src="assets/carolers.jpg" alt="老鼠們在雪中唱聖誕歌" onerror="this.parentNode.remove()"></figure>
+      <p class="big-en">We wish you a<br>Merry Christmas</p>
+      <p class="greeting-text" id="greeting-text">
+        禮物真的在路上了（老鼠會迷路不要責怪）。<br>
+        Anyways 生活工作都順利<br>
+        聖誕快樂，新年也要一直開心！
+      </p>
+      <p class="greeting-sign">— <span data-name="sender">⏤寄件人</span></p>
+    </div>
+
+    <aside class="ps">
+      <img src="assets/fishing.jpg" alt="老鼠拿起司當餌釣魚" onerror="this.remove()">
+      <p><b>P.S. 防詐小提醒</b><br>來路不明的連結請勿隨意填寫個資。<br>（還好你遇到的是小天使 🧀）</p>
+    </aside>
+  </article>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
