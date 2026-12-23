@@ -199,13 +199,49 @@ async function renderReceipt(d) {
     ])]);
   } catch (_) {}
 
-  const W = 1080, H = 1240, M = 90;
+  const W = 1080, M = 90;
   const c = document.createElement("canvas");
-  c.width = W; c.height = H;
+  c.width = W; c.height = 10;
   const ctx = c.getContext("2d");
   const css = getComputedStyle(document.documentElement);
   const v = (n) => css.getPropertyValue(n).trim();
   const C = { red: v("--red"), wine: v("--wine"), green: v("--green"), paper: v("--paper"), ink: v("--ink"), ink2: v("--ink-2"), ink3: v("--ink-3") };
+
+  // 欄位排版：先量高度（draw=false），再真的畫（draw=true）
+  const labelX = M + 40, valX = M + 270, maxW = W - valX - M - 30;
+  const layout = (draw) => {
+    ctx.textAlign = "left";
+    let y = 350;
+    const row = (label, value, opts = {}) => {
+      ctx.fillStyle = C.ink2; ctx.font = `600 38px ${SERIF}`;
+      if (draw) ctx.fillText(label, labelX, y);
+      ctx.fillStyle = opts.color || C.ink; ctx.font = opts.font || `400 46px ${KAI}`;
+      const lines = wrapLines(ctx, value || "—", maxW);
+      if (draw) lines.forEach((ln, i) => ctx.fillText(ln, valX, y + i * 62));
+      y += Math.max(1, lines.length) * 62;
+      if (opts.sub) {
+        ctx.fillStyle = opts.subColor || C.ink3; ctx.font = `400 34px ${KAI}`;
+        wrapLines(ctx, opts.sub, maxW).forEach((ln) => { if (draw) ctx.fillText(ln, valX, y - 6); y += 46; });
+      }
+      ctx.strokeStyle = "rgba(43,36,32,.22)"; ctx.lineWidth = 2;
+      if (draw) { ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.moveTo(labelX, y - 18); ctx.lineTo(W - M - 40, y - 18); ctx.stroke(); ctx.setLineDash([]); }
+      y += 44;
+    };
+
+    row("收 件 人", CONFIG.recipient);
+    row("領取方式", d.method, { sub: d.where || null });
+    row("等待期限", d.wait, { sub: d.waitRemark });
+    row("原諒程度", "100%", {
+      font: `700 64px ${EN}`, color: C.wine,
+      sub: d.attempts > 0 ? `試圖降低原諒程度：${d.attempts} 次（已駁回）` : "一次就給滿，感激不盡",
+      subColor: d.attempts > 0 ? C.wine : C.green,
+    });
+    if (d.note) row("留　　言", d.note);
+    return y;
+  };
+  // 最後一列和下方日期之間留足空間，留言再長都不會擠
+  const H = layout(false) + 270;
+  c.height = H;
 
   // 紙
   ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
@@ -226,34 +262,7 @@ async function renderReceipt(d) {
   ctx.font = `400 32px ${KAI}`;
   ctx.fillText("聖誕禮物・出貨延誤確認單", W / 2, 256);
 
-  ctx.textAlign = "left";
-  let y = 350;
-  const labelX = M + 40, valX = M + 270, maxW = W - valX - M - 30;
-  const row = (label, value, opts = {}) => {
-    ctx.fillStyle = C.ink2; ctx.font = `600 38px ${SERIF}`;
-    ctx.fillText(label, labelX, y);
-    ctx.fillStyle = opts.color || C.ink; ctx.font = opts.font || `400 46px ${KAI}`;
-    const lines = wrapLines(ctx, value || "—", maxW);
-    lines.forEach((ln, i) => ctx.fillText(ln, valX, y + i * 62));
-    y += Math.max(1, lines.length) * 62;
-    if (opts.sub) {
-      ctx.fillStyle = opts.subColor || C.ink3; ctx.font = `400 34px ${KAI}`;
-      wrapLines(ctx, opts.sub, maxW).forEach((ln) => { ctx.fillText(ln, valX, y - 6); y += 46; });
-    }
-    ctx.strokeStyle = "rgba(43,36,32,.22)"; ctx.lineWidth = 2;
-    ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.moveTo(labelX, y - 18); ctx.lineTo(W - M - 40, y - 18); ctx.stroke(); ctx.setLineDash([]);
-    y += 44;
-  };
-
-  row("收 件 人", CONFIG.recipient);
-  row("領取方式", d.method, { sub: d.where || null });
-  row("等待期限", d.wait, { sub: d.waitRemark });
-  row("原諒程度", "100%", {
-    font: `700 64px ${EN}`, color: C.wine,
-    sub: d.attempts > 0 ? `試圖降低原諒程度：${d.attempts} 次（已駁回）` : "一次就給滿，感激不盡",
-    subColor: d.attempts > 0 ? C.wine : C.green,
-  });
-  if (d.note) row("留　　言", d.note);
+  layout(true);
 
   // 日期
   const t = new Date();

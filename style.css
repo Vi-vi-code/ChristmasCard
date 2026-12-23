@@ -188,7 +188,7 @@ figure{margin:0}
 .cutline{position:relative;margin:34px calc(-1 * clamp(18px,5vw,40px)) 22px;border-top:2px dashed rgba(43,36,32,.35)}
 .cutline span{position:absolute;left:14px;top:-15px;font-size:20px;color:var(--ink-2);background:var(--paper);padding:0 4px;transform:scaleX(-1)}
 
-.reply h2{font-family:var(--kai);font-size:26px;letter-spacing:.6em;text-align:center;margin:0;color:var(--wine)}
+.reply h2{font-family:var(--kai);font-size:clamp(22px,6vw,26px);letter-spacing:clamp(.2em,2.4vw,.6em);white-space:nowrap;text-align:center;margin:0;color:var(--wine)}
 .reply-sub{text-align:center;font-size:13px;color:var(--ink-3);margin:0 0 14px}
 .field{border:0;margin:0 0 20px;padding:0}
 .field legend,.legend{display:block;font-weight:700;font-size:16px;margin-bottom:6px;padding:0}
@@ -225,8 +225,10 @@ figure{margin:0}
 .line-input:focus{border-bottom-color:var(--wine)}
 .line-input::placeholder{color:var(--ink-3);opacity:1}
 textarea.line-input{
-  background:repeating-linear-gradient(180deg, transparent 0 calc(1.7em - 1px), rgba(43,36,32,.2) calc(1.7em - 1px) 1.7em);
-  border-bottom:0;padding-top:4px;
+  /* 橫線跟著文字捲動、每行剛好落在線上 */
+  display:block;height:calc(3 * 1.7em);padding:0 2px;line-height:1.7em;
+  background:repeating-linear-gradient(180deg, transparent 0 calc(1.7em - 1px), rgba(43,36,32,.2) calc(1.7em - 1px) 1.7em) local;
+  border-bottom:0;resize:none;overflow-y:auto;
 }
 
 /* range */
