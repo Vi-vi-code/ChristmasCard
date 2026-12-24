@@ -154,7 +154,7 @@ $("#reply").addEventListener("submit", async (e) => {
 
 /* ---------- 第 3 頁：追蹤 ---------- */
 function startTracking() {
-  $("#trk").textContent = String(Math.floor(1000 + Math.random() * 9000));
+  /*$("#trk").textContent = String(Math.floor(1000 + Math.random() * 9000));*/
   const d = new Date();
   $("#trk-time").textContent = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   const bar = $("#bar"), pct = $("#pct");
