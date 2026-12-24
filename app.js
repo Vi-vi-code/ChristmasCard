@@ -7,8 +7,7 @@ const CONFIG = {
 
 const $ = (s) => document.querySelector(s);
 
-/* 在 LINE 內建瀏覽器打開時，一進來就改用手機預設瀏覽器（Safari）開，存圖比較順。
-   已經帶 openExternalBrowser 參數卻還在 LINE 裡時就不再跳，避免無限循環。 */
+/*帶 openExternalBrowser 參數卻還在 LINE 裡時就不再跳，避免無限循環。 */
 const IN_LINE = / Line\//i.test(navigator.userAgent);
 if (IN_LINE) {
   const u = new URL(location.href);
@@ -343,7 +342,7 @@ $("#save").addEventListener("click", async () => {
   a.download = "聖誕回條.png";
   document.body.appendChild(a); a.click(); a.remove();
   const done = $("#save-done");
-  if (done) { done.textContent = `已下載！傳給 ${CONFIG.sender} 吧 📮（沒反應的話，請長按上方圖片儲存）`; done.hidden = false; }
+  if (done) { done.textContent = `已下載！`; done.hidden = false; }
 });
 
 /* 預覽用：網址加 #p2 / #p3 可直接跳頁 */
