@@ -286,7 +286,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .greeting{text-align:center;margin-top:36px}
 .art-wide{width:100%}
 .big-en{font-family:var(--en);font-size:clamp(26px,7vw,34px);line-height:1.15;color:var(--wine);margin:6px 0 14px}
-.greeting-text{font-family:var(--kai);font-size:18px;line-height:2}
+.greeting-text{font-family:var(--kai);font-size:clamp(16px,4.4vw,18px);line-height:2}
+.nb{display:inline-block}
+.tiny[hidden]{display:none}
 .greeting-sign{font-family:var(--kai);font-size:18px;text-align:right;margin-right:8px}
 
 .ps{display:flex;align-items:center;gap:12px;margin-top:34px;padding-top:16px;border-top:1px dotted rgba(43,36,32,.35)}

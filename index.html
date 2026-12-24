@@ -51,7 +51,7 @@
         </div>
 
         <!-- 右側：收件人地址（直排） -->
-        <div class="addr-to vertical">台北市　某棟屋子裡</div>
+        <div class="addr-to vertical">新北市　不明路　不知道幾號</div>
 
         <!-- 中央紅框：收件人 -->
         <div class="name-box">
@@ -60,7 +60,7 @@
 
         <!-- 左下：寄件人 -->
         <div class="from">
-          <div class="vertical from-addr">新北市　不明路　不知道幾號</div>
+          <div class="vertical from-addr">台北市　某棟屋子裡</div>
           <div class="vertical from-name"><span data-name="sender">⏤寄件人</span>　緘</div>
           <div class="zip zip-from"><span>1</span><span>2</span><span>2</span></div>
         </div>
@@ -140,7 +140,7 @@
 <section class="page page-end" id="p3" aria-hidden="true">
   <article class="paper">
     <h2 class="sec-title">包裹追蹤</h2>
-    <p class="tracking-no">追蹤編號　XMAS-2026-1225-<span id="trk">0001</span></p>
+    <p class="tracking-no">追蹤編號　<span class="nb">XMAS-2026-1225-<span id="trk">0001</span></span></p>
     <figure class="art-small"><img src="assets/postman.jpg" alt="老鼠郵差扛著空空的包裹" onerror="this.parentNode.remove()"></figure>
 
     <ol class="track">
@@ -155,22 +155,25 @@
       <h3>回條確認單</h3>
       <img id="receipt-img" alt="回條確認單">
       <button class="btn-primary" id="save">儲存/分享圖片</button>
+      <p class="tiny" id="save-done" hidden></p>
+      <p class="tiny" id="line-tip" hidden>在 LINE 裡請長按上方圖片 →「儲存到照片」</p>
+      <p class="tiny" id="save-tip"><span class="nb">請妥善保管，</span><span class="nb">關掉／轉跳頁面後，</span><span class="nb">就會跟雪花一起消失了 ❄</span></p>
     </div>
 
     <div class="greeting">
       <figure class="art-wide"><img src="assets/carolers.jpg" alt="老鼠們在雪中唱聖誕歌" onerror="this.parentNode.remove()"></figure>
       <p class="big-en">We wish you a<br>Merry Christmas</p>
       <p class="greeting-text" id="greeting-text">
-        禮物真的在路上了（老鼠會迷路不要責怪）。<br>
-        Anyways 生活工作都順利<br>
-        聖誕快樂，新年也要一直開心！
+        <span class="nb">禮物真的在路上了</span><span class="nb">（老鼠會迷路不要責怪）。</span><br>
+        <span class="nb">Anyways</span> <span class="nb">生活工作都順利</span><br>
+        <span class="nb">聖誕快樂，</span><span class="nb">新年也要一直開心！</span>
       </p>
       <p class="greeting-sign">— <span data-name="sender">⏤寄件人</span></p>
     </div>
 
     <aside class="ps">
       <img src="assets/fishing.jpg" alt="老鼠拿起司當餌釣魚" onerror="this.remove()">
-      <p><b>P.S. 防詐小提醒</b><br>來路不明的連結請勿隨意填寫個資。<br>（還好你遇到的是小天使 🧀）</p>
+      <p><b>P.S. 防詐小提醒</b><br><span class="nb">來路不明的連結</span><span class="nb">請勿隨意填寫個資。</span><br>（還好你遇到的是小天使 🧀）</p>
     </aside>
   </article>
 </section>

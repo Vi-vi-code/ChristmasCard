@@ -7,6 +7,17 @@ const CONFIG = {
 
 const $ = (s) => document.querySelector(s);
 
+/* 在 LINE 內建瀏覽器打開時，一進來就改用手機預設瀏覽器（Safari）開，存圖比較順。
+   已經帶 openExternalBrowser 參數卻還在 LINE 裡時就不再跳，避免無限循環。 */
+const IN_LINE = / Line\//i.test(navigator.userAgent);
+if (IN_LINE) {
+  const u = new URL(location.href);
+  if (!u.searchParams.has("openExternalBrowser")) {
+    u.searchParams.set("openExternalBrowser", "1");
+    location.replace(u.toString());
+  }
+}
+
 document.querySelectorAll('[data-name="sender"]').forEach((el) => (el.textContent = CONFIG.sender));
 document.querySelectorAll('[data-name="recipient"]').forEach((el) => (el.textContent = CONFIG.recipient));
 
@@ -310,7 +321,10 @@ async function renderReceipt(d) {
   ctx.fillText("Merry Christmas ✦", labelX, H - 100);
 
   receiptBlob = await new Promise((r) => c.toBlob(r, "image/png"));
-  $("#receipt-img").src = URL.createObjectURL(receiptBlob);
+  // 用 data: 網址，iPhone LINE 內建瀏覽器長按「儲存到照片」比較穩
+  $("#receipt-img").src = c.toDataURL("image/png");
+  const lineTip = $("#line-tip");
+  if (lineTip) lineTip.hidden = !IN_LINE;
 }
 
 $("#save").addEventListener("click", async () => {
@@ -328,7 +342,8 @@ $("#save").addEventListener("click", async () => {
   a.href = URL.createObjectURL(receiptBlob);
   a.download = "聖誕回條.png";
   document.body.appendChild(a); a.click(); a.remove();
-  $("#save-tip").innerHTML = `已下載！傳給 ${CONFIG.sender} 吧 📮<br>（沒反應的話，請長按上方圖片儲存）`;
+  const done = $("#save-done");
+  if (done) { done.textContent = `已下載！傳給 ${CONFIG.sender} 吧 📮（沒反應的話，請長按上方圖片儲存）`; done.hidden = false; }
 });
 
 /* 預覽用：網址加 #p2 / #p3 可直接跳頁 */
